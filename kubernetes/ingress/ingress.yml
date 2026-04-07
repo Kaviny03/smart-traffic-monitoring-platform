@@ -1,0 +1,47 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: traffic-monitoring-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: traffic.local
+    http:
+      paths:
+      - path: /camera
+        pathType: Prefix
+        backend:
+          service:
+            name: camera-service
+            port:
+              number: 8002
+      - path: /violation
+        pathType: Prefix
+        backend:
+          service:
+            name: violation-service
+            port:
+              number: 8003
+      - path: /emergency
+        pathType: Prefix
+        backend:
+          service:
+            name: emergency-service
+            port:
+              number: 8004
+      - path: /notification
+        pathType: Prefix
+        backend:
+          service:
+            name: notification-service
+            port:
+              number: 8005
+      - path: /dashboard
+        pathType: Prefix
+        backend:
+          service:
+            name: dashboard-service
+            port:
+              number: 8080

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Smart Traffic Monitoring</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+background:#0f172a;
+font-family:Arial;
+color:white;
+text-align:center;
+}
+
+h1{
+color:#22c55e;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+padding:40px;
+}
+
+.card{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+background:#334155;
+}
+
+#popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+display:none;
+}
+
+button{
+margin-top:10px;
+padding:10px;
+}
+
+canvas{
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🚦 Smart Traffic Monitoring Platform</h1>
+
+<div class="container">
+
+<div class="card" onclick="getStatus('vehicle')">
+🚗 Vehicle Service
+</div>
+
+<div class="card" onclick="getStatus('signal')">
+🚦 Signal Service
+</div>
+
+<div class="card" onclick="getStatus('camera')">
+📷 Camera Service
+</div>
+
+<div class="card" onclick="getStatus('violation')">
+🚨 Violation Service
+</div>
+
+<div class="card" onclick="getStatus('emergency')">
+🚑 Emergency Service
+</div>
+
+<div class="card" onclick="getStatus('notification')">
+📢 Notification Service
+</div>
+
+</div>
+
+<div id="popup">
+
+<h2>Service Status</h2>
+
+<pre id="data"></pre>
+
+<button onclick="closePopup()">Close</button>
+
+</div>
+
+<canvas id="trafficChart" width="400" height="200"></canvas>
+
+<script>
+
+function getStatus(service){
+
+fetch("/service/"+service)
+
+.then(res=>res.json())
+
+.then(data=>{
+document.getElementById("popup").style.display="block"
+document.getElementById("data").innerText=JSON.stringify(data,null,2)
+})
+
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none"
+}
+
+
+const ctx=document.getElementById('trafficChart');
+
+new Chart(ctx,{
+type:'bar',
+data:{
+labels:['Vehicles','Signals','Cameras','Violations'],
+datasets:[{
+label:'Traffic Data',
+data:[120,8,15,3],
+backgroundColor:[
+'red','blue','green','orange'
+]
+}]
+}
+})
+
+</script>
+
+</body>
+
+</html>

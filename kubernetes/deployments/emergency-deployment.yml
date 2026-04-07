@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: emergency-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: emergency
+  template:
+    metadata:
+      labels:
+        app: emergency
+    spec:
+      containers:
+      - name: emergency
+        image: emergency-service:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8004

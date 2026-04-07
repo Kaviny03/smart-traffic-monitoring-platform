@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: signal-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: signal
+  template:
+    metadata:
+      labels:
+        app: signal
+    spec:
+      containers:
+      - name: signal
+        image: traffic-signal-service:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8001

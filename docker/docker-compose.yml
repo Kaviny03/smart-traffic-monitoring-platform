@@ -1,0 +1,45 @@
+version: "3"
+
+services:
+
+  vehicle-service:
+    build: ../microservices/vehicle-service
+    ports:
+      - "8000:8000"
+
+  traffic-signal-service:
+    build: ../microservices/traffic-signal-service
+    ports:
+      - "8001:8001"
+
+  camera-service:
+    build: ../microservices/camera-service
+    ports:
+      - "8002:8002"
+
+  violation-service:
+    build: ../microservices/violation-service
+    ports:
+      - "8003:8003"
+
+  emergency-service:
+    build: ../microservices/emergency-service
+    ports:
+      - "8004:8004"
+
+  notification-service:
+    build: ../microservices/notification-service
+    ports:
+      - "8005:8005"
+
+  dashboard:
+    build: ../dashboard-ui
+    ports:
+      - "8080:8080"
+    depends_on:
+      - vehicle-service
+      - traffic-signal-service
+      - camera-service
+      - violation-service
+      - emergency-service
+      - notification-service
